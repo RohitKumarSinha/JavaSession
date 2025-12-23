@@ -1,14 +1,13 @@
 import java.util.List;
+import java.util.Optional;
 
-public interface Repository<T> {
+public interface Repository<T, ID> {
 
-    boolean save(T entity);
+    void save(T entity);
 
-    T findById(Long id);
+    Optional<T> findById(ID id);
 
     List<T> findAll();
 
-    boolean update(T entity);
-
-    boolean deleteById(Long id);
+    void deleteById(ID id);
 }
